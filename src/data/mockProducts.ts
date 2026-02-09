@@ -4,7 +4,7 @@ export const mockProducts: Product[] = [
   {
     id: "1",
     name: "ข้าวผัด",
-    sku: "FOOD001",
+    sku: "FD-001",
     price: 45,
     stock: 20,
     category: "อาหาร",
@@ -13,7 +13,7 @@ export const mockProducts: Product[] = [
   {
     id: "2",
     name: "น้ำส้ม",
-    sku: "FOOD002",
+    sku: "DR-001",
     price: 25,
     stock: 50,
     category: "เครื่องดื่ม",
@@ -22,7 +22,7 @@ export const mockProducts: Product[] = [
   {
     id: "3",
     name: "สบู่",
-    sku: "FOOD003",
+    sku: "HS-001",
     price: 35,
     stock: 0,
     category: "ของใช้",
@@ -31,7 +31,7 @@ export const mockProducts: Product[] = [
   {
     id: "4",
     name: "เสื้อยืด",
-    sku: "FOOD004",
+    sku: "CL-001",
     price: 299,
     stock: 5,
     category: "เสื้อผ้า",
@@ -40,7 +40,7 @@ export const mockProducts: Product[] = [
   {
     id: "5",
     name: "กาแฟเย็น",
-    sku: "FOOD005",
+    sku: "DR-002",
     price: 55,
     stock: 12,
     category: "เครื่องดื่ม",

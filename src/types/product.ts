@@ -1,4 +1,4 @@
-export const PRODUCT_CATEGORIES = ["อาหาร", "เครื่องดื่ม", "ของใช้", "เสื้อผ้า"] as const;
+๏ปฟexport const PRODUCT_CATEGORIES = ["เธญเธฒเธซเธฒเธฃ", "เน€เธเธฃเธทเนเธญเธเธ”เธทเนเธก", "เธเธญเธเนเธเน", "เน€เธชเธทเนเธญเธเนเธฒ"] as const;
 
 export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
