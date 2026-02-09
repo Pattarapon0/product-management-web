@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { type ChangeEvent, type FormEvent, useState } from "react";
 import { mockProducts } from "../data/mockProducts";
 import { PRODUCT_CATEGORIES, type ProductCategory } from "../types/product";
 import "./ProductList.css";
@@ -6,6 +6,13 @@ import "./ProductList.css";
 const formatPrice = (price: number) => price.toFixed(2);
 const ALL_CATEGORIES = "ทั้งหมด";
 type NoticeType = "success" | "error" | null;
+type ProductFormState = {
+  name: string;
+  sku: string;
+  price: string;
+  stock: string;
+  category: ProductCategory;
+};
 
 function ProductList() {
   const [products, setProducts] = useState(mockProducts);
@@ -14,6 +21,13 @@ function ProductList() {
   >(ALL_CATEGORIES);
   const [notice, setNotice] = useState("");
   const [noticeType, setNoticeType] = useState<NoticeType>(null);
+  const [formData, setFormData] = useState<ProductFormState>({
+    name: "",
+    sku: "",
+    price: "",
+    stock: "",
+    category: PRODUCT_CATEGORIES[0],
+  });
 
   const getFilteredProducts = () => {
     if (selectedCategory === ALL_CATEGORIES) {
@@ -48,6 +62,20 @@ function ProductList() {
     );
     setNotice(`ขายสินค้าเรียบร้อย: ${targetProduct.name}`);
     setNoticeType("success");
+  };
+
+  const handleFormChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
+  ) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({
+      ...current,
+      [name]: value,
+    }));
+  };
+
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
   };
 
   return (
@@ -127,8 +155,72 @@ function ProductList() {
         <p>จำนวนสินค้าที่แสดง: {totalItems} รายการ</p>
         <p>มูลค่ารวมสินค้า: {formatPrice(totalValue)} บาท</p>
       </div>
+
+      <form className="product-form" onSubmit={handleFormSubmit}>
+        <h2>เพิ่มสินค้าใหม่</h2>
+        <div className="form-grid">
+          <label>
+            ชื่อสินค้า
+            <input
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleFormChange}
+            />
+          </label>
+          <label>
+            SKU
+            <input
+              name="sku"
+              type="text"
+              value={formData.sku}
+              onChange={handleFormChange}
+            />
+          </label>
+          <label>
+            ราคา
+            <input
+              name="price"
+              type="number"
+              min="0"
+              step="0.01"
+              value={formData.price}
+              onChange={handleFormChange}
+            />
+          </label>
+          <label>
+            สต็อก
+            <input
+              name="stock"
+              type="number"
+              min="0"
+              step="1"
+              value={formData.stock}
+              onChange={handleFormChange}
+            />
+          </label>
+          <label>
+            หมวดหมู่
+            <select
+              name="category"
+              value={formData.category}
+              onChange={handleFormChange}
+            >
+              {PRODUCT_CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <button type="submit" className="submit-button">
+          เพิ่มสินค้า
+        </button>
+      </form>
     </section>
   );
 }
 
 export default ProductList;
+
