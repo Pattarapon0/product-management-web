@@ -22,6 +22,11 @@ function ProductList() {
   };
 
   const filteredProducts = getFilteredProducts();
+  const totalItems = filteredProducts.length;
+  const totalValue = filteredProducts.reduce(
+    (sum, product) => sum + product.price * product.stock,
+    0,
+  );
 
   return (
     <section className="product-list">
@@ -82,6 +87,11 @@ function ProductList() {
           })}
         </tbody>
       </table>
+
+      <div className="summary-card">
+        <p>จำนวนสินค้าที่แสดง: {totalItems} รายการ</p>
+        <p>มูลค่ารวมสินค้า: {formatPrice(totalValue)} บาท</p>
+      </div>
     </section>
   );
 }

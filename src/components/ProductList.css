@@ -56,3 +56,15 @@
   background-color: #f9fafb;
   cursor: pointer;
 }
+
+.summary-card {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.summary-card p {
+  margin: 0.25rem 0;
+}
