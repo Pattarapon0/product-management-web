@@ -148,3 +148,9 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
