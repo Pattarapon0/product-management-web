@@ -1,0 +1,44 @@
+.product-list {
+  width: min(1000px, 100%);
+  margin: 0 auto;
+}
+
+.product-list h1 {
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.product-table th,
+.product-table td {
+  border: 1px solid #d1d5db;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.product-table thead th {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.product-table .out-of-stock {
+  background-color: #fee2e2;
+}
+
+.product-table .low-stock {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.product-table button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  background-color: #f9fafb;
+  cursor: pointer;
+}
