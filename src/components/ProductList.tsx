@@ -5,20 +5,22 @@ import "./ProductList.css";
 
 const formatPrice = (price: number) => price.toFixed(2);
 const ALL_CATEGORIES = "ทั้งหมด";
+type NoticeType = "success" | "error" | null;
 
 function ProductList() {
+  const [products, setProducts] = useState(mockProducts);
   const [selectedCategory, setSelectedCategory] = useState<
     ProductCategory | typeof ALL_CATEGORIES
   >(ALL_CATEGORIES);
+  const [notice, setNotice] = useState("");
+  const [noticeType, setNoticeType] = useState<NoticeType>(null);
 
   const getFilteredProducts = () => {
     if (selectedCategory === ALL_CATEGORIES) {
-      return mockProducts;
+      return products;
     }
 
-    return mockProducts.filter(
-      (product) => product.category === selectedCategory,
-    );
+    return products.filter((product) => product.category === selectedCategory);
   };
 
   const filteredProducts = getFilteredProducts();
@@ -28,9 +30,36 @@ function ProductList() {
     0,
   );
 
+  const handleSell = (productId: string) => {
+    const targetProduct = products.find((product) => product.id === productId);
+
+    if (!targetProduct || targetProduct.stock === 0) {
+      setNotice("ขายสินค้าไม่สำเร็จ: สินค้าหมดสต็อก");
+      setNoticeType("error");
+      return;
+    }
+
+    setProducts((currentProducts) =>
+      currentProducts.map((product) =>
+        product.id === productId
+          ? { ...product, stock: product.stock - 1 }
+          : product,
+      ),
+    );
+    setNotice(`ขายสินค้าเรียบร้อย: ${targetProduct.name}`);
+    setNoticeType("success");
+  };
+
   return (
     <section className="product-list">
       <h1>Product List</h1>
+      {notice ? (
+        <p
+          className={`notice ${noticeType === "error" ? "notice-error" : "notice-success"}`}
+        >
+          {notice}
+        </p>
+      ) : null}
       <div className="filter-bar">
         <label htmlFor="category-filter">หมวดหมู่:</label>
         <select
@@ -80,7 +109,13 @@ function ProductList() {
                   {product.stock}
                 </td>
                 <td>
-                  <button type="button">ขาย</button>
+                  <button
+                    type="button"
+                    disabled={isOutOfStock}
+                    onClick={() => handleSell(product.id)}
+                  >
+                    ขาย
+                  </button>
                 </td>
               </tr>
             );
